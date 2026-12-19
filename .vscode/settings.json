@@ -3,6 +3,17 @@
 	"editor.codeActionsOnSave": {
 		"source.fixAll.oxc": "explicit"
 	},
+	"editor.defaultFormatter": "vscode.json-language-features",
+	"editor.formatOnPaste": true,
+	"editor.formatOnSave": true,
+	"editor.mouseWheelZoom": true,
+	"editor.wordWrap": "wordWrapColumn",
+	"files.autoSave": "afterDelay",
+	"files.exclude": {
+		"!node_modules/@types": true,
+		"dist": false,
+		"out": false
+	},
 	"files.insertFinalNewline": true,
 	"files.trimTrailingWhitespace": true,
 	"githubIssues.queries": [
@@ -46,5 +57,6 @@
 		"**/dist": true,
 		"**/out": true
 	},
-	"stylelint.validate": ["scss", "typescript"]
+	"stylelint.validate": ["scss", "typescript"],
+	"typescript.tsc.autoDetect": "off"
 }
