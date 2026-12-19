@@ -32,9 +32,9 @@ install_system_packages() {
 	sudo apt-get install -y --no-install-recommends "${missing_packages[@]}"
 }
 
-node_version="$(sed -nE 's/^[[:space:]]*"node":[[:space:]]*">=[[:space:]]*([0-9.]+)",?$/\1/p' package.json)"
+node_major="$(sed -nE 's/^[[:space:]]*"node":[[:space:]]*">=[[:space:]]*([0-9]+)",?$/\1/p' package.json)"
 pnpm_version="$(sed -nE 's/^[[:space:]]*"packageManager":[[:space:]]*"pnpm@([0-9.]+)",?$/\1/p' package.json)"
-if [[ -z "$node_version" || -z "$pnpm_version" ]]; then
+if [[ -z "$node_major" || -z "$pnpm_version" ]]; then
 	echo "Unable to read the Node.js or pnpm version from package.json" >&2
 	exit 1
 fi
@@ -47,6 +47,13 @@ case "$(uname -m)" in
 		exit 1
 		;;
 esac
+
+node_version="$(curl -fsSL "https://nodejs.org/dist/latest-v${node_major}.x/SHASUMS256.txt" |
+		sed -nE "s/^.*node-v(${node_major}\.[0-9]+\.[0-9]+)-linux-${node_arch}\.tar\.xz$/\1/p")"
+if [[ -z "$node_version" ]]; then
+		echo "Unable to resolve a Node.js v$node_major release" >&2
+		exit 1
+fi
 
 node_release="node-v${node_version}-linux-${node_arch}"
 node_dir="$HOME/.local/share/$node_release"
